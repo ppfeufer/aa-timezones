@@ -100,8 +100,9 @@ graph-models: check-python-venv check-myauth-path
 #    - Translation template
 #    - Versions in README.md
 #    - Requirements in README.md
+#    - Changelog in README.md
 .PHONY: prepare-release
-prepare-release: pot graph-models requirements
+prepare-release: pot graph-models
 	@echo "Preparing a release…"
 	@read -p "New Version Number: " new_version; \
 	if ! grep -qE "^## \[$$new_version\]" CHANGELOG.md; then \
@@ -134,7 +135,11 @@ prepare-release: pot graph-models requirements
 		echo "Updated version in $(TEXT_BOLD)README.md$(TEXT_BOLD_END)"; \
 		sed -i "/\"Project-Id-Version: /c\\\"Project-Id-Version: $(GENERAL__APPNAME_VERBOSE)\\\n\"" $(DJANGO__TRANSLATION_TEMPLATE); \
 		sed -i "/\"Report-Msgid-Bugs-To: /c\\\"Report-Msgid-Bugs-To: $(WEBLATE__BASE_URL)/projects/$(WEBLATE__PROJECT_SLUG)/$(WEBLATE__COMPONENT_SLUG)/\\\n\"" $(DJANGO__TRANSLATION_TEMPLATE); \
-	fi;
+	fi; \
+	# Update README.md requirements and changelog sections \
+	/usr/bin/env python3 .make/update_readme_requirements.py; \
+	/usr/bin/env python3 .make/update_readme_changelog.py; \
+	echo "Release preparation complete. Please review the changes and commit them."
 
 
 # Debug:
