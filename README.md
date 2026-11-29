@@ -33,6 +33,8 @@ ______________________________________________________________________
 - [Adjusting Time](#adjusting-time)
 - [Discord Bot Command](#discord-bot-command)
 - [Changelog](#changelog)
+  - [3.2.2 - 2026-10-06](#322---2026-10-06)
+    - [Changed](#changed)
 - [Translation Status](#translation-status)
 - [Contributing](#contributing)
 
@@ -180,9 +182,19 @@ and running.** ([See this link](https://github.com/pvyParts/allianceauth-discord
 | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `/time` | Displays the current EVE time and what time it is in the configured time zones<br>![Discord Bot Response](https://raw.githubusercontent.com/ppfeufer/aa-timezones/master/docs/images/presentation/discordbot-response.jpg) |
 
+<!-- changelog:generated:start -->
+
 ## Changelog<a name="changelog"></a>
 
-See [CHANGELOG.md](https://github.com/ppfeufer/aa-timezones/blob/master/CHANGELOG.md)
+### [3.2.2](https://github.com/ppfeufer/aa-timezones/compare/v3.2.1...v3.2.2) - 2026-10-06<a name="322---2026-10-06"></a>
+
+#### Changed<a name="changed"></a>
+
+- `moment-timezone.js` library updated to v0.6.5
+
+See the [full changelog](https://github.com/ppfeufer/aa-timezones/blob/master/CHANGELOG.md).
+
+<!-- changelog:generated:end -->
 
 ## Translation Status<a name="translation-status"></a>
 
