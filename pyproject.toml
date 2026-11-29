@@ -61,3 +61,46 @@ version.path = "timezones/__init__.py"
 build.include = [
     "/timezones",
 ]
+
+[tool.isort]
+profile = "black"
+multi_line_output = 3
+sections = [
+    "FUTURE",
+    "STDLIB",
+    "THIRDPARTY",
+    "DJANGO",
+    "ALLIANCEAUTH",
+    "FIRSTPARTY",
+    "LOCALFOLDER",
+]
+import_heading_stdlib = "Standard Library"
+import_heading_thirdparty = "Third Party"
+import_heading_firstparty = "AA Time Zones"
+import_heading_allianceauth = "Alliance Auth"
+import_heading_django = "Django"
+known_allianceauth = [ "allianceauth", "esi" ]
+known_django = [ "django" ]
+
+[tool.flake8]
+exclude = [ ".git", "*migrations*", ".tox", "dist", "htmlcov" ]
+select = [ "C", "E", "F", "W", "B", "B950" ]
+ignore = [ "E203", "E231", "E501", "W503", "W291", "W293" ]
+max-line-length = 120
+
+[tool.pylint]
+"MESSAGES CONTROL".disable = [
+    "attribute-defined-outside-init",
+    "fixme",
+    "format",
+    "import-error",
+    "protected-access",
+    "too-few-public-methods",
+    "ungrouped-imports",
+    "wrong-import-position",
+]
+MASTER.ignore-paths = [
+    "(.*)/migrations/",
+    "(.*)/tests/",
+    "testauth/",
+]

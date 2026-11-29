@@ -191,7 +191,7 @@ repos:
           - --target-version=5.2  # Minimum supported Django version for AA. Update as needed.
 
   - repo: https://github.com/adamchainz/djade-pre-commit
-    rev: "728ec80e88767be989d18b53ed47753c85f3f0b8"  # frozen: 1.10.0
+    rev: 728ec80e88767be989d18b53ed47753c85f3f0b8  # frozen: 1.10.0
     hooks:
       - id: djade
         name: Djade
@@ -214,6 +214,8 @@ repos:
       - id: flake8
         name: Flake8
         description: Check for style and complexity issues in Python code.
+        additional_dependencies:
+          - Flake8-pyproject
 
   - repo: https://github.com/asottile/yesqa
     rev: f2ae90cf9e1661ade79d0881186ce4fd7ba6ee79  # frozen: v1.5.0
