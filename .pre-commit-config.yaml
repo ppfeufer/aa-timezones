@@ -206,7 +206,7 @@ repos:
         name: PyUpgrade
         description: Upgrade syntax to newer versions of Python.
         args:
-          - --py311-plus  # Minimum required Python version for AA. Update as needed.
+          - --py312-plus  # Minimum required Python version for AA. Update as needed.
 
   - repo: https://github.com/pycqa/flake8
     rev: 960c1d286190804104f7255b97da034446fdaac3  # frozen: 7.5.0
@@ -245,7 +245,7 @@ repos:
         name: Black
         description: Format Python code.
         args:
-          - --target-version=py311  # Minimum required Python version for AA. Update as needed.
+          - --target-version=py312  # Minimum required Python version for AA. Update as needed.
 
   - repo: https://github.com/asottile/blacken-docs
     rev: dda8db18cfc68df532abf33b185ecd12d5b7b326  # frozen: 1.20.0
@@ -256,7 +256,7 @@ repos:
         additional_dependencies:
           - black==26.10.1  # https://github.com/psf/black/releases/latest
         args:
-          - --target-version=py311  # Minimum required Python version for AA. Update as needed.
+          - --target-version=py312  # Minimum required Python version for AA. Update as needed.
 
   - repo: https://github.com/executablebooks/mdformat
     rev: 2d496dbc18e31b83a1596685347ffe0b6041daf0  # frozen: 1.0.0
@@ -302,7 +302,7 @@ repos:
         name: Pylint
         description: Check for errors and code smells in Python code.
         args:
-          - --py-version=3.11  # Minimum required Python version for AA. Update as needed.
+          - --py-version=3.12  # Minimum required Python version for AA. Update as needed.
 
   - repo: https://github.com/python-jsonschema/check-jsonschema
     rev: 39478bf2c099a58683d3f1aedf675105318b078d  # frozen: 0.39.0
