@@ -1,4 +1,8 @@
-# Makefile fragment for running tests and generating coverage reports
+# Makefile fragment for running tests and generating coverage repor# Drop the test database if it exists.
+.PHONY: nuke-testdb
+nuke-testdb:
+	@echo "Dropping test database $(DEVELOPMENT__TEST_DB_NAME) if it exists"
+	@$(DB__MYSQL_EXECUTABLE) -u$(DB__USER) -p$(DB__PASSWORD) -h$(DB__HOST) -e "DROP DATABASE IF EXISTS \`$(DEVELOPMENT__TEST_DB_NAME)\`;"
 
 # Coverage
 .PHONY: coverage
