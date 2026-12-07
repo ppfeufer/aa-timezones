@@ -122,7 +122,7 @@ repos:
         description: Ensure that files end with a newline.
 
   - repo: https://github.com/pre-commit/mirrors-eslint
-    rev: 73e3fe97594aeeb7151061de3b7792b5fc451e55  # frozen: v10.15.0
+    rev: 3b1ad41f0c7d1b834e92c3b95aa41f399b1f7f06  # frozen: v10.16.0
     hooks:
       - id: eslint
         name: ESLint
@@ -130,11 +130,11 @@ repos:
         language: node
         additional_dependencies:
           # eslint itself needs to be here when using additional_dependencies.
-          - eslint@10.15.0 # https://github.com/eslint/eslint/releases/latest
-          - globals@17.14.0 # https://github.com/sindresorhus/globals/releases/latest
+          - eslint@10.16.0 # https://github.com/eslint/eslint/releases/latest
+          - globals@17.15.0 # https://github.com/sindresorhus/globals/releases/latest
 
   - repo: https://github.com/thibaudcolas/pre-commit-stylelint
-    rev: e48ba09830adcf6ad3351bde49abdf5b46b13c16  # frozen: v18.0.0
+    rev: 15ad78bc9325f6f9490f98a786dc2a1e7d5ffb3e  # frozen: v18.2.0
     hooks:
       - id: stylelint
         name: Stylelint
@@ -144,8 +144,8 @@ repos:
           - --formatter=compact
         additional_dependencies:
           # stylelint itself needs to be here when using additional_dependencies.
-          - stylelint@18.0.0  # https://github.com/stylelint/stylelint/releases/latest
-          - stylelint-config-standard@41.0.0  # https://github.com/stylelint/stylelint-config-standard/releases/latest
+          - stylelint@18.2.0  # https://github.com/stylelint/stylelint/releases/latest
+          - stylelint-config-standard@41.1.0  # https://github.com/stylelint/stylelint-config-standard/releases/latest
 
   - repo: https://github.com/pre-commit/pygrep-hooks
     rev: 3a6eb0fadf60b3cccfd80bad9dbb6fae7e47b316  # frozen: v1.10.0
@@ -239,7 +239,7 @@ repos:
         description: Check for black disable comments.
 
   - repo: https://github.com/psf/black-pre-commit-mirror
-    rev: a5439e9af2ff9371297bb1a76a01b8ad17989b88  # frozen: 26.10.1
+    rev: 0982bca89b7560234c1b1ff8f3144ef4165c232c  # frozen: 26.12.0
     hooks:
       - id: black
         name: Black
@@ -248,13 +248,13 @@ repos:
           - --target-version=py312  # Minimum required Python version for AA. Update as needed.
 
   - repo: https://github.com/asottile/blacken-docs
-    rev: dda8db18cfc68df532abf33b185ecd12d5b7b326  # frozen: 1.20.0
+    rev: 747ea8f09d32450954f378aa0ab083216822c379  # frozen: 1.21.0
     hooks:
       - id: blacken-docs
         name: Blacken docs
         description: Format Python code in documentation files.
         additional_dependencies:
-          - black==26.10.1  # https://github.com/psf/black/releases/latest
+          - black==26.12.0  # https://github.com/psf/black/releases/latest
         args:
           - --target-version=py312  # Minimum required Python version for AA. Update as needed.
 
@@ -271,14 +271,14 @@ repos:
           - mdformat-shfmt==0.2.0  # Mdformat plugin to format shell code blocks » https://github.com/hukkin/mdformat-shfmt/tags
 
   - repo: https://github.com/tox-dev/tox-ini-fmt
-    rev: 2116dba1a9820e51762d8ef27dfcef7b0a0499e6  # frozen: 1.10.3
+    rev: d8b57acf0dff4d11228309f9fc3ae0a0e47f868c  # frozen: 1.10.4
     hooks:
       - id: tox-ini-fmt
         name: tox.ini formatter
         description: Format the tox.ini file.
 
   - repo: https://github.com/tox-dev/pyproject-fmt
-    rev: 44297c38117367c60ae9aeb270694de876ddcddf  # frozen: v2.31.1
+    rev: 6047d757bd7d8cf96bb6abdad75b15edd93f489b  # frozen: v2.31.4
     hooks:
       - id: pyproject-fmt
         name: pyproject.toml formatter
@@ -286,7 +286,7 @@ repos:
         args:
           - --indent=4
         additional_dependencies:
-          - tox==4.67.15  # https://github.com/tox-dev/tox/releases/latest
+          - tox==4.67.21  # https://github.com/tox-dev/tox/releases/latest
 
   - repo: https://github.com/abravalheri/validate-pyproject
     rev: 82d21874c3242e4dc27bb47641c996902ef64eef  # frozen: v0.27
@@ -296,7 +296,7 @@ repos:
         description: Validate the pyproject.toml file.
 
   - repo: https://github.com/pylint-dev/pylint
-    rev: ba1eab0aab630d2ea89835c2d7c662fa6f3a4adb  # frozen: v4.1.4
+    rev: d6d2a24b51f5035991d251535ddd8a84002f5be5  # frozen: v4.2.0b1
     hooks:
       - id: pylint
         name: Pylint
@@ -305,7 +305,7 @@ repos:
           - --py-version=3.12  # Minimum required Python version for AA. Update as needed.
 
   - repo: https://github.com/python-jsonschema/check-jsonschema
-    rev: 39478bf2c099a58683d3f1aedf675105318b078d  # frozen: 0.39.0
+    rev: d1da4c0f8c655437c971dd11256394e34b4dbedd  # frozen: 0.40.0
     hooks:
       - id: check-github-actions
         name: Check GitHub Actions

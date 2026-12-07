@@ -4,7 +4,7 @@
     "type": "module",
     "devDependencies": {
         "@eslint/js": "^10.0.1",
-        "@stylistic/eslint-plugin": "^6.0.0",
+        "@stylistic/eslint-plugin": "^6.1.0",
         "eslint": "^10.16.0",
         "globals": "^17.15.0",
         "sass": "^1.108.2",
