@@ -33,8 +33,8 @@ ______________________________________________________________________
 - [Adjusting Time](#adjusting-time)
 - [Discord Bot Command](#discord-bot-command)
 - [Changelog](#changelog)
-  - [3.2.2 - 2026-10-06](#322---2026-10-06)
-    - [Changed](#changed)
+  - [3.3.0 - 2026-12-07](#330---2026-12-07)
+    - [Removed](#removed)
 - [Translation Status](#translation-status)
 - [Contributing](#contributing)
 
@@ -56,7 +56,7 @@ ______________________________________________________________________
 
 | Requirement                                             | Version constraint |
 | ------------------------------------------------------- | ------------------ |
-| Python                                                  | `>=3.11,<3.15`     |
+| Python                                                  | `>=3.12,<3.15`     |
 | [Alliance Auth](https://pypi.org/project/allianceauth/) | `>=5.2,<6`         |
 | [pytz](https://pypi.org/project/pytz/)                  | `>=2026.2`         |
 
@@ -70,7 +70,7 @@ Make sure you're in the virtual environment (venv) of your Alliance Auth install
 Then install the latest version:
 
 ```bash
-pip install aa-timezones==3.2.2
+pip install aa-timezones==3.3.0
 ```
 
 ### Step 2: Update Your Alliance Auth Settings<a name="step-2-update-your-alliance-auth-settings"></a>
@@ -129,7 +129,7 @@ Then run the following commands from your AA project directory (the one that
 contains `manage.py`).
 
 ```bash
-pip install aa-timezones==3.2.2
+pip install aa-timezones==3.3.0
 ```
 
 ```bash
@@ -186,11 +186,11 @@ and running.** ([See this link](https://github.com/pvyParts/allianceauth-discord
 
 ## Changelog<a name="changelog"></a>
 
-### [3.2.2](https://github.com/ppfeufer/aa-timezones/compare/v3.2.1...v3.2.2) - 2026-10-06<a name="322---2026-10-06"></a>
+### [3.3.0](https://github.com/ppfeufer/aa-timezones/compare/v3.2.2...v3.3.0) - 2026-12-07<a name="330---2026-12-07"></a>
 
-#### Changed<a name="changed"></a>
+#### Removed<a name="removed"></a>
 
-- `moment-timezone.js` library updated to v0.6.5
+- Support for Python 3.11
 
 See the [full changelog](https://github.com/ppfeufer/aa-timezones/blob/master/CHANGELOG.md).
 

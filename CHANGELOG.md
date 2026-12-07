@@ -48,6 +48,12 @@ Section Order:
 
 <!-- Your changes go here -->
 
+## [3.3.0] - 2026-12-07
+
+### Removed
+
+- Support for Python 3.11
+
 ## [3.2.2] - 2026-10-06
 
 ### Changed
@@ -832,7 +838,8 @@ Section Order:
 [3.2.0]: https://github.com/ppfeufer/aa-timezones/compare/v3.1.0...v3.2.0 "v3.2.0"
 [3.2.1]: https://github.com/ppfeufer/aa-timezones/compare/v3.2.0...v3.2.1 "v3.2.1"
 [3.2.2]: https://github.com/ppfeufer/aa-timezones/compare/v3.2.1...v3.2.2 "v3.2.2"
-[in development]: https://github.com/ppfeufer/aa-timezones/compare/v3.2.2...HEAD "In Development"
+[3.3.0]: https://github.com/ppfeufer/aa-timezones/compare/v3.2.2...v3.3.0 "v3.3.0"
+[in development]: https://github.com/ppfeufer/aa-timezones/compare/v3.3.0...HEAD "In Development"
 [keep a changelog]: http://keepachangelog.com/ "Keep a Changelog"
 [readme]: https://github.com/ppfeufer/aa-timezones/blob/master/README.md "README.md"
 [semantic versioning]: http://semver.org/ "Semantic Versioning"
