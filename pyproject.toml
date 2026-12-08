@@ -69,6 +69,7 @@ sections = [
     "STDLIB",
     "THIRDPARTY",
     "DJANGO",
+    "ESI",
     "ALLIANCEAUTH",
     "FIRSTPARTY",
     "LOCALFOLDER",
@@ -78,17 +79,25 @@ import_heading_thirdparty = "Third Party"
 import_heading_firstparty = "AA Time Zones"
 import_heading_allianceauth = "Alliance Auth"
 import_heading_django = "Django"
-known_allianceauth = [ "allianceauth", "esi" ]
+import_heading_esi = "Django ESI"
+known_allianceauth = [ "allianceauth" ]
 known_django = [ "django" ]
+known_esi = [ "esi" ]
 
 [tool.flake8]
 exclude = [ ".git", "*migrations*", ".tox", "dist", "htmlcov" ]
-select = [ "C", "E", "F", "W", "B", "B950" ]
-ignore = [ "E203", "E231", "E501", "W503", "W291", "W293" ]
-max-line-length = 120
+extend-ignore = [ "E203", "E266", "E402", "E501", "W503" ]
+max-line-length = 88
+max-complexity = 18
+select = [ "B", "C", "E", "F", "W", "T4", "B9" ]
 
 [tool.pylint]
-"MESSAGES CONTROL".disable = [
+master.ignore-paths = [
+    "(.*)/migrations/",
+    "(.*)/tests/",
+    "testauth/",
+]
+messages_control.disable = [
     "attribute-defined-outside-init",
     "fixme",
     "format",
@@ -98,8 +107,60 @@ max-line-length = 120
     "ungrouped-imports",
     "wrong-import-position",
 ]
-MASTER.ignore-paths = [
-    "(.*)/migrations/",
-    "(.*)/tests/",
-    "testauth/",
+
+[tool.coverage]
+run.source = [ "timezones" ]
+run.branch = true
+report.omit = [
+    "*/migrations/*",
+    "*/scripts/*",
+    "*/tests.py",
+    "*/tests/*",
+    "doc/*",
+    "setup.py",
+]
+report.exclude_lines = [
+    "if __name__ == .__main__.:",
+    "if self.debug:",
+    "pragma: no cover",
+    "raise NotImplementedError",
+]
+report.ignore_errors = true
+
+[tool.tox]
+requires = [ "tox>=4.67.21" ]
+env_list = [
+    { prefix = "py3", start = 12, stop = 14 },
+    "allianceauth-development",
+]
+env.allianceauth-development.description = "Test against the latest development version of Alliance Auth"
+env.allianceauth-development.extras = [ "tests-allianceauth-development" ]
+env.allianceauth-development.set_env = { DJANGO_SETTINGS_MODULE = "testauth.settings.development.local" }
+env.allianceauth-latest.description = "Test against the latest Alliance Auth release"
+env_run_base.package = "editable"
+env_run_base.install_command = [
+    "python",
+    "-m",
+    "pip",
+    "install",
+    "--ignore-requires-python",
+    "-U",
+    "{opts}",
+    "{packages}",
+]
+env_run_base.deps = [ "coverage" ]
+env_run_base.extras = [ "tests-allianceauth-latest" ]
+env_run_base.pass_env = [
+    "DB_HOST",
+    "DB_PASSWORD",
+    "DB_PORT",
+    "DB_USER",
+    "USE_MYSQL",
+]
+env_run_base.set_env = { DJANGO_SETTINGS_MODULE = "testauth.settings.local" }
+env_run_base.commands = [
+    [ "coverage", "run", "runtests.py", "timezones", "-v", "2", "--debug-mode" ],
+    [ "coverage", "report", "-m" ],
+    [ "coverage", "html" ],
+    [ "coverage", "xml" ],
 ]
