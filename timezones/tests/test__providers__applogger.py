@@ -5,13 +5,15 @@ Test for the providers module.
 # Standard Library
 import logging
 
+# Alliance Auth
+from allianceauth.utils.testing import NoSocketsTestCase
+
 # AA Time Zones
 from timezones import __title__
 from timezones.providers.applogger import AppLogger
-from timezones.tests import BaseTestCase
 
 
-class TestAppLogger(BaseTestCase):
+class TestAppLogger(NoSocketsTestCase):
     """
     Test the AppLogger provider.
     """

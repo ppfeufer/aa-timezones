@@ -3,21 +3,21 @@ Tests for the admin module.
 """
 
 # Standard Library
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 # Django
 from django.contrib import admin
-from django.test import TestCase
 
 # Alliance Auth
-from allianceauth.authentication.models import User
+from allianceauth.tests.auth_utils import AuthUtils
+from allianceauth.utils.testing import NoSocketsTestCase
 
 # AA Time Zones
 from timezones.admin import TimezonesAdmin
 from timezones.models import TimezoneData, Timezones
 
 
-class TestTimezonesAdmin(TestCase):
+class TestTimezonesAdmin(NoSocketsTestCase):
     """
     TimezonesAdmin tests
     """
@@ -30,7 +30,9 @@ class TestTimezonesAdmin(TestCase):
         :rtype:
         """
 
-        self.user = User.objects.create_user(username="test", password="test")
+        self.user = AuthUtils.create_user(
+            username="William Riker", disconnect_signals=True
+        )
         timezone_data = TimezoneData.objects.create(
             timezone_name="UTC", utc_offset="+00:00", panel_id="utc"
         )
@@ -106,3 +108,54 @@ class TestTimezonesAdmin(TestCase):
         )
         self.timezone.refresh_from_db()
         self.assertFalse(self.timezone.is_enabled)
+
+    def test_mark_as_active_handles_save_error(self):
+        """
+        Test should handle save error when marking as active
+
+        :return:
+        """
+
+        request = Mock()
+
+        self.timezone.is_enabled = False
+        self.timezone.save()
+
+        with (
+            patch("timezones.admin.messages.error"),
+            patch(
+                "timezones.models.Timezones.save", side_effect=Exception("Cannot save")
+            ),
+        ):
+            self.admin.mark_as_active(
+                request=request,
+                queryset=Timezones.objects.filter(pk=self.timezone.pk),
+            )
+
+        self.assertFalse(self.timezone.is_enabled)
+
+    def test_mark_as_inactive_handles_save_error(self):
+        """
+        Test should handle save error when marking as inactive
+
+        :return:
+        :rtype:
+        """
+
+        request = Mock()
+
+        self.timezone.is_enabled = True
+        self.timezone.save()
+
+        with (
+            patch("timezones.admin.messages.error"),
+            patch(
+                "timezones.models.Timezones.save", side_effect=Exception("Cannot save")
+            ),
+        ):
+            self.admin.mark_as_inactive(
+                request=request,
+                queryset=Timezones.objects.filter(pk=self.timezone.pk),
+            )
+
+        self.assertTrue(self.timezone.is_enabled)
