@@ -3,13 +3,16 @@ Test checks for installed modules we might use
 """
 
 # Django
-from django.test import TestCase, modify_settings, override_settings
+from django.test import modify_settings, override_settings
+
+# Alliance Auth
+from allianceauth.utils.testing import NoSocketsTestCase
 
 # AA Time Zones
 from timezones.app_settings import allianceauth_discordbot_installed, debug_enabled
 
 
-class TestModulesInstalled(TestCase):
+class TestAllianceauthDiscordbotInstalled(NoSocketsTestCase):
     """
     Test for installed modules
     """
@@ -37,7 +40,7 @@ class TestModulesInstalled(TestCase):
         self.assertTrue(expr=allianceauth_discordbot_installed())
 
 
-class TestDebugCheck(TestCase):
+class TestDebugEnabled(NoSocketsTestCase):
     """
     Test if debug is enabled
     """

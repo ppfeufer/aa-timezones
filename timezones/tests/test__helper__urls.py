@@ -5,12 +5,14 @@ Unit tests for the timezones.helper.urls helper.
 # Standard Library
 from unittest.mock import patch
 
+# Alliance Auth
+from allianceauth.utils.testing import NoSocketsTestCase
+
 # AA Time Zones
 from timezones.helper.urls import reverse_absolute
-from timezones.tests import BaseTestCase
 
 
-class TestReverseAbsolute(BaseTestCase):
+class TestReverseAbsolute(NoSocketsTestCase):
     """
     Test reverse_absolute helper
     """

@@ -2,14 +2,14 @@
 Test cases for the models of the timezones app.
 """
 
-# Django
-from django.test import TestCase
+# Alliance Auth
+from allianceauth.utils.testing import NoSocketsTestCase
 
 # AA Time Zones
 from timezones.models import TimezoneData, Timezones
 
 
-class TimezoneDataModelTests(TestCase):
+class TestTimezoneData(NoSocketsTestCase):
     """
     Test cases for the TimezoneData model
     """
@@ -30,7 +30,7 @@ class TimezoneDataModelTests(TestCase):
         self.assertEqual(timezone_data.__str__(), "UTC")
 
 
-class TimezonesModelTests(TestCase):
+class TestTimezones(NoSocketsTestCase):
     """
     Test cases for the Timezones model
     """

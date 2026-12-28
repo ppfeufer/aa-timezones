@@ -3,7 +3,7 @@ Tests for the auth_hooks module.
 """
 
 # Standard Library
-from unittest import TestCase
+import importlib
 from unittest.mock import patch
 
 # Django
@@ -11,12 +11,13 @@ from django.test import RequestFactory, modify_settings
 
 # Alliance Auth
 from allianceauth.services.hooks import MenuItemHook
+from allianceauth.utils.testing import NoSocketsTestCase
 
 # AA Time Zones
 from timezones.auth_hooks import AaTimezonesMenuItem, register_menu, register_urls
 
 
-class TestAaTimezonesMenuItem(TestCase):
+class TestAaTimezonesMenuItem(NoSocketsTestCase):
     """
     Tests for the AaTimezonesMenuItem class
     """
@@ -45,7 +46,7 @@ class TestAaTimezonesMenuItem(TestCase):
             mock_super.assert_called_once_with(self.menu_item, self.request)
 
 
-class TestRegisterMenu(TestCase):
+class TestRegisterMenu(NoSocketsTestCase):
     """
     Tests for the register_menu function
     """
@@ -62,7 +63,7 @@ class TestRegisterMenu(TestCase):
         self.assertIsInstance(result, AaTimezonesMenuItem)
 
 
-class TestRegisterUrls(TestCase):
+class TestRegisterUrls(NoSocketsTestCase):
     """
     Tests for the register_urls function
     """
@@ -82,7 +83,7 @@ class TestRegisterUrls(TestCase):
         self.assertEqual(result.excluded_views, {"timezones.views.index"})
 
 
-class TestRegisterCogs(TestCase):
+class TestRegisterCogs(NoSocketsTestCase):
     """
     Tests for the register_cogs function
     """
@@ -102,3 +103,26 @@ class TestRegisterCogs(TestCase):
         cogs = register_cogs()
 
         self.assertEqual(cogs, ["timezones.aadiscordbot.cogs.time"])
+
+    def test_register_cogs_false(self):
+        """
+        Test register_cogs returns an empty list when aadiscordbot is not installed
+
+        :return:
+        """
+
+        auth_hooks = importlib.import_module("timezones.auth_hooks")
+        if hasattr(auth_hooks, "register_cogs"):
+            delattr(auth_hooks, "register_cogs")
+
+        with patch(
+            "timezones.app_settings.allianceauth_discordbot_installed",
+            return_value=False,
+        ):
+            reloaded_auth_hooks = importlib.reload(auth_hooks)
+
+        self.assertFalse(hasattr(reloaded_auth_hooks, "register_cogs"))
+        restored_auth_hooks = importlib.reload(auth_hooks)
+        globals()["AaTimezonesMenuItem"] = restored_auth_hooks.AaTimezonesMenuItem
+        globals()["register_menu"] = restored_auth_hooks.register_menu
+        globals()["register_urls"] = restored_auth_hooks.register_urls
