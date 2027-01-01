@@ -1,5 +1,5 @@
-{% load static timezones %}
+{% load aa_sri static %}
 
 {% with aa_timezones_css='timezones/css/timezones.min.css' %}
-    <link rel="stylesheet" href="{% static aa_timezones_css %}"{% timezones_sri aa_timezones_css %}>
+    <link rel="stylesheet" href="{% static aa_timezones_css %}"{% aa_sri aa_timezones_css %}>
 {% endwith %}

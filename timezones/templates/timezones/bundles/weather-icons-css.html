@@ -1,5 +1,5 @@
-{% load static timezones %}
+{% load aa_sri static %}
 
 {% with weather_icons_css='timezones/libs/weather-icons/2.0.10/css/weather-icons.min.css' %}
-    <link rel="stylesheet" href="{% static weather_icons_css %}"{% timezones_sri weather_icons_css %}>
+    <link rel="stylesheet" href="{% static weather_icons_css %}"{% aa_sri weather_icons_css %}>
 {% endwith %}

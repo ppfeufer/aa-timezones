@@ -1,5 +1,5 @@
-{% load static timezones %}
+{% load aa_sri static %}
 
 {% with moment_timezone_js='timezones/libs/moment-timezone/0.6.5/moment-timezone-with-data-1970-2030.min.js' %}
-    <script src="{% static moment_timezone_js %}"{% timezones_sri moment_timezone_js %}></script>
+    <script src="{% static moment_timezone_js %}"{% aa_sri moment_timezone_js %}></script>
 {% endwith %}
