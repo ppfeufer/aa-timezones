@@ -1,3 +1,5 @@
-{% load sri %}
+{% load aa_sri static %}
 
-{% sri_static "timezones/js/timezones.min.js" %}
+{% with aa_timezones_js='timezones/js/timezones.min.js' %}
+    <script src="{% static aa_timezones_js %}"{% aa_sri aa_timezones_js %}></script>
+{% endwith %}

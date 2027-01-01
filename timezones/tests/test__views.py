@@ -16,7 +16,7 @@ from allianceauth.utils.testing import NoSocketsTestCase
 # AA Time Zones
 from timezones.constants import AA_TIMEZONE_DEFAULT_PANELS
 from timezones.models import TimezoneData, Timezones
-from timezones.tests import random_id
+from timezones.tests.fixtures.randomise import random_id
 
 
 class TestAccess(NoSocketsTestCase):
